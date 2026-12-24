@@ -17,5 +17,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: /sitemap.xml
-# LLM-friendly documentation: /llms.txt
+Sitemap: https://metabridge-photo-metadata-tool.vercel.app/sitemap.xml
+# LLM-friendly documentation: https://metabridge-photo-metadata-tool.vercel.app/llms.txt

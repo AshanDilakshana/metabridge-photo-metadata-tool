@@ -23,5 +23,5 @@ MetaBridge runs completely in the browser with zero server uploads and zero thir
 All binary processing happens locally inside the user's web browser. No photos or metadata are ever transmitted to external servers.
 
 ## Key Pages
-- [Web Application](https://metabridge.app/): Interactive dual-mode photo metadata remover and copier.
-- [Sitemap](https://metabridge.app/sitemap.xml): XML sitemap for search engines.
+- [Web Application](https://metabridge-photo-metadata-tool.vercel.app/): Interactive dual-mode photo metadata remover and copier.
+- [Sitemap](https://metabridge-photo-metadata-tool.vercel.app/sitemap.xml): XML sitemap for search engines.
