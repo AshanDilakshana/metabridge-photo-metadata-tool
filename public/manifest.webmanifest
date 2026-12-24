@@ -1,0 +1,16 @@
+{
+  "name": "MetaBridge — Bulk Photo Metadata Remover & Copier",
+  "short_name": "MetaBridge",
+  "description": "Free client-side tool to strip AI photo metadata in bulk and copy EXIF, GPS, Date Taken, XMP, and IPTC metadata image-to-image.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

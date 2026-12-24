@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetaBridge — Free Bulk AI Photo Metadata Remover &amp; Image-to-Image EXIF Copier</title>
+
+  <!-- Primary SEO Meta Tags -->
+  <meta name="description" content="Free 100% browser-based tool to remove AI photo metadata (EXIF, XMP, PNG prompts, C2PA) in bulk and copy original camera EXIF, GPS, Date Taken, XMP, and IPTC metadata line by line across JPEG, PNG, and WebP." />
+  <meta name="keywords" content="bulk photo metadata remover, remove AI image metadata, copy EXIF metadata image to image, strip C2PA metadata, remove Midjourney PNG metadata, restore photo date taken for phone gallery, EXIF copier JPEG PNG WebP, remove GPS from photo" />
+  <meta name="author" content="MetaBridge" />
+  <meta name="application-name" content="MetaBridge" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="canonical" href="https://metabridge.app/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MetaBridge" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://metabridge.app/" />
+  <meta property="og:title" content="MetaBridge — Bulk AI Photo Metadata Remover &amp; EXIF Copier" />
+  <meta property="og:description" content="Strip AI tags, prompts, and C2PA credentials in one click, then copy original camera EXIF, GPS, and Date Taken line by line into AI-enhanced photos. 100% private in your browser." />
+  <meta property="og:image" content="https://metabridge.app/og-preview.svg" />
+  <meta property="og:image:alt" content="MetaBridge diagram showing Original Photo metadata copied into an AI-Generated Photo" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MetaBridge — Bulk AI Photo Metadata Remover &amp; EXIF Copier" />
+  <meta name="twitter:description" content="Remove AI metadata in bulk and copy EXIF, GPS, Date Taken, XMP &amp; IPTC image-to-image locally in your browser (JPEG, PNG, WebP)." />
+  <meta name="twitter:image" content="https://metabridge.app/og-preview.svg" />
+
+  <!-- Structured Data (JSON-LD) for Search Engines & Generative AI Engines (GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://metabridge.app/#webapp",
+        "name": "MetaBridge",
+        "url": "https://metabridge.app/",
+        "description": "A 100% client-side web tool for bulk removing AI photo metadata (EXIF, XMP, PNG prompts, C2PA) and copying original camera EXIF, GPS, Date Taken, XMP, and IPTC metadata image-to-image across JPEG, PNG, and WebP.",
+        "applicationCategory": "PhotographyApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a modern browser with ES Modules and Canvas support.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Two-column bulk upload for Original Photos and AI-Generated Images",
+          "One-click bulk removal of EXIF, XMP, IPTC, PNG AI prompts, and C2PA/JUMBF credentials",
+          "Line-by-line image-to-image metadata copying from Original photo to AI image",
+          "Standalone Remove Metadata Only mode for cleaning individual images one by one",
+          "Lossless binary processing for JPEG, PNG, and WebP with original file format matching",
+          "Automatic EXIF IFD1 thumbnail stripping and Orientation/Dimension synchronization",
+          "Fallback DateTimeOriginal synthesis from WhatsApp/Android filenames or file timestamps",
+          "ZIP export preserving original file Date Modified timestamps (DOS + 0x5455 Extended Timestamp)"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://metabridge.app/#howto",
+        "name": "How to Strip AI Metadata and Copy Original Camera EXIF to an AI-Enhanced Photo",
+        "description": "Replace low-quality photos with AI-enhanced images while keeping the exact original camera metadata, Date Taken, GPS location, filename, and phone gallery timeline position.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Upload Original and AI-Generated Photos",
+            "text": "Drop your original camera photos into the left Original Photos section and your AI-generated or AI-enhanced images into the right AI-Generated Images section so they pair up line by line."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Remove All AI Metadata in One Click",
+            "text": "Click Remove All AI Metadata to strip EXIF, XMP, PNG generation prompts, C2PA credentials, and comments from every uploaded AI image at once while keeping original photos untouched."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Copy Original Metadata Line by Line and Export",
+            "text": "Click Copy Metadata on each paired line to transfer EXIF, Date Taken, GPS, XMP, and IPTC from the Original photo into its paired AI image, then download individually or export all files in a timestamp-preserving ZIP archive."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://metabridge.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I remove AI metadata from Midjourney, DALL-E, Stable Diffusion, or Gemini images in bulk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload all your AI-generated JPEG, PNG, or WebP images into the AI-Generated Images dropzone and click Remove All AI Metadata. MetaBridge losslessly strips EXIF, XMP, IPTC, PNG tEXt/zTXt/iTXt prompt chunks, C2PA/JUMBF manifests, and JPEG comments in one click."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I copy EXIF, Date Taken, and GPS metadata from an original photo to an AI-enhanced image?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload original photos on the left and AI-enhanced photos on the right so each pair aligns on the same line, then click Copy Metadata on each row. MetaBridge injects the original EXIF, GPS, DateTimeOriginal, XMP, and IPTC data while stripping stale embedded thumbnails and syncing dimensions and orientation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my AI-enhanced photo appear in the exact same date and place in Android, iPhone, or Google Photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. MetaBridge preserves DateTimeOriginal, timezone offsets, GPS coordinates, exact original filenames, and original file formats. Even if an older WhatsApp or social-media photo has no EXIF tags, MetaBridge synthesizes EXIF dates from the filename or file date and preserves OS Date Modified timestamps inside exported ZIP archives."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does MetaBridge upload my photos to a remote server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All binary metadata parsing, stripping, injection, format matching, and ZIP creation run 100% locally inside your web browser. Your images never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which image formats and metadata standards are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MetaBridge supports JPEG, PNG, and WebP images. It reads, strips, and copies EXIF (both Little-Endian II and Big-Endian MM, including GPS and MakerNote), XMP/Extended XMP, IPTC/Photoshop APP13 (JPEG), PNG eXIf/tEXt/zTXt/iTXt/tIME/caBX chunks, WebP VP8X/EXIF/XMP chunks, and C2PA/JUMBF credentials."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="8" height="18" rx="2"></rect>
+            <rect x="13" y="3" width="8" height="18" rx="2"></rect>
+            <path d="M9 12h6"></path>
+            <path d="M13 9l3 3-3 3"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>MetaBridge</h1>
+          <p>Bulk AI Metadata Remover &amp; Line-by-Line Metadata Copier</p>
+        </div>
+      </div>
+
+      <nav class="mode-switcher" role="tablist" aria-label="Tool Modes">
+        <button type="button" class="mode-tab active" id="modeTabPair" data-mode="pair" role="tab" aria-selected="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="7" height="16" rx="1.5"></rect>
+            <rect x="14" y="4" width="7" height="16" rx="1.5"></rect>
+            <path d="M10 12h4"></path>
+          </svg>
+          Pair &amp; Copy Metadata
+        </button>
+        <button type="button" class="mode-tab" id="modeTabStrip" data-mode="strip" role="tab" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+          </svg>
+          Remove Metadata Only
+          <span class="mode-tab-count" id="stripTabBadge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="stats-strip" id="headerStats" aria-live="polite">
+          <span class="stat-pill stat-orig"><strong id="statOriginalCount">0</strong> Originals</span>
+          <span class="stat-pill stat-ai"><strong id="statAiCount">0</strong> AI Photos</span>
+          <span class="stat-pill stat-clean"><strong id="statCleanCount">0</strong> Stripped</span>
+          <span class="stat-pill stat-copied"><strong id="statCopiedCount">0</strong> Copied</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle Dark / Light theme" aria-label="Toggle theme">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content" id="pairModeView">
+      <!-- Two Distinct Upload Sections Side-by-Side -->
+      <section class="upload-grid" aria-label="Bulk Photo Upload Sections">
+        <!-- Upload Section 1: Original Photos -->
+        <div class="upload-card upload-card-original" id="originalDropzone" tabindex="0" role="region" aria-label="Upload Original Photos">
+          <input type="file" id="originalFileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden />
+          <div class="upload-card-head">
+            <div class="upload-title-wrap">
+              <span class="upload-badge badge-original">SOURCE · LEFT COLUMN</span>
+              <h2>Original Photos</h2>
+            </div>
+            <div class="upload-mini-actions">
+              <button type="button" class="ghost-btn-sm" id="sortOriginalsBtn" title="Sort original photos alphabetically" disabled>Sort A–Z</button>
+              <button type="button" class="ghost-btn-sm danger-text" id="clearOriginalsBtn" title="Remove all original photos" disabled>Clear</button>
+            </div>
+          </div>
+
+          <div class="drop-area" id="originalDropTrigger">
+            <div class="drop-icon drop-icon-original" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </div>
+            <div class="drop-copy">
+              <strong>Drop Original Photos Here</strong>
+              <span>Camera EXIF, GPS, Date, Lens &amp; XMP source files (JPEG, PNG, WebP)</span>
+            </div>
+            <button type="button" class="btn btn-original" id="browseOriginalsBtn">
+              Upload Originals
+            </button>
+          </div>
+        </div>
+
+        <!-- Upload Section 2: AI-Generated Photos -->
+        <div class="upload-card upload-card-ai" id="aiDropzone" tabindex="0" role="region" aria-label="Upload AI-Generated Photos">
+          <input type="file" id="aiFileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden />
+          <div class="upload-card-head">
+            <div class="upload-title-wrap">
+              <span class="upload-badge badge-ai">TARGET · RIGHT COLUMN</span>
+              <h2>AI-Generated Images</h2>
+            </div>
+            <div class="upload-mini-actions">
+              <button type="button" class="ghost-btn-sm" id="sortAiBtn" title="Sort AI photos alphabetically" disabled>Sort A–Z</button>
+              <button type="button" class="ghost-btn-sm danger-text" id="clearAiBtn" title="Remove all AI photos" disabled>Clear</button>
+            </div>
+          </div>
+
+          <div class="drop-area" id="aiDropTrigger">
+            <div class="drop-icon drop-icon-ai" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
+                <path d="M5 3v4"></path>
+                <path d="M3 5h4"></path>
+                <path d="M19 17v4"></path>
+                <path d="M17 19h4"></path>
+              </svg>
+            </div>
+            <div class="drop-copy">
+              <strong>Drop AI-Generated Images Here</strong>
+              <span>Midjourney, Gemini, DALL-E, Flux, SD — strip AI tags &amp; inject original metadata</span>
+            </div>
+            <button type="button" class="btn btn-ai" id="browseAiBtn">
+              Upload AI Images
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workflow Command Bar (Step 1 Bulk Strip -> Step 2 Row-by-Row Copy -> Step 3 Export) -->
+      <section class="workflow-bar" aria-label="Metadata Workflow Controls">
+        <div class="workflow-primary-row">
+          <!-- Step 1: One-click bulk remove all AI metadata -->
+          <div class="step-block step-block-1">
+            <span class="step-num">STEP 1</span>
+            <button type="button" class="btn btn-strip-all" id="removeAllAiMetaBtn" disabled>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+              </svg>
+              <span id="removeAllAiBtnLabel">Remove All AI Metadata</span>
+              <span class="btn-count" id="unstrippedAiBadge">0</span>
+            </button>
+          </div>
+
+          <div class="step-arrow" aria-hidden="true">→</div>
+
+          <!-- Step 2: Copy Metadata (One-by-one below + optional copy all) -->
+          <div class="step-block step-block-2">
+            <span class="step-num">STEP 2</span>
+            <div class="step2-controls">
+              <span class="step2-hint">Use <strong>Copy Metadata →</strong> on each line below, or:</span>
+              <button type="button" class="btn btn-secondary" id="copyAllPairsBtn" disabled>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy All Pairs
+              </button>
+            </div>
+          </div>
+
+          <div class="workflow-spacer"></div>
+
+          <!-- Step 3: Export -->
+          <div class="step-block step-block-3">
+            <button type="button" class="btn btn-export" id="downloadAllZipBtn" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download All (ZIP)
+            </button>
+            <button type="button" class="ghost-btn" id="resetAllBtn" disabled title="Clear all uploaded rows">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Smart Processing Options Strip -->
+        <div class="options-strip">
+          <span class="options-label">Phone Gallery Options:</span>
+          <label class="option-toggle option-toggle-highlight" title="Saves each copied AI photo with the exact Original photo filename (e.g. IMG_20220615_184211.jpg) so it drops right into the original slot on your phone">
+            <input type="checkbox" id="optUseOriginalFilename" checked />
+            <span>Keep Original Filename</span>
+          </label>
+          <label class="option-toggle option-toggle-highlight" title="If an old low-quality Original photo (e.g. WhatsApp/Facebook) has no EXIF tags, automatically creates EXIF DateTimeOriginal from its filename (IMG-YYYYMMDD-WA...) or file modified date">
+            <input type="checkbox" id="optFallbackDate" checked />
+            <span>Fallback Date (Filename / File Date)</span>
+          </label>
+          <label class="option-toggle option-toggle-highlight" title="Outputs the AI image in the exact same file format as the Original photo (JPEG → JPEG, PNG → PNG, WebP → WebP). Stays 100% lossless when both are already the same format.">
+            <input type="checkbox" id="optMatchOriginalFormat" checked />
+            <span>Match Original File Type</span>
+          </label>
+          <label class="option-toggle" title="Removes the original photo's embedded EXIF IFD1 thumbnail so it never leaks inside the AI image">
+            <input type="checkbox" id="optStripThumbnail" checked />
+            <span>Strip Original Thumbnail</span>
+          </label>
+          <label class="option-toggle" title="Updates EXIF PixelXDimension/PixelYDimension to match the AI image and resets Orientation to 1 (Normal) so portrait originals don't rotate AI images sideways">
+            <input type="checkbox" id="optSyncDimensions" checked />
+            <span>Sync Dimensions &amp; Orientation</span>
+          </label>
+          <label class="option-toggle" title="Keeps ICC/sRGB color profile chunks intact when stripping metadata">
+            <input type="checkbox" id="optKeepColorProfile" checked />
+            <span>Keep Color Profile</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Line-by-Line Paired Workspace -->
+      <section class="pairs-section" aria-label="Line-by-Line Paired Photos">
+        <div class="pairs-toolbar">
+          <div class="pairs-heading">
+            <h3>Line-by-Line Photo Pairs</h3>
+            <span class="row-count-pill" id="rowCountPill">0 lines</span>
+          </div>
+
+          <div class="pairs-controls">
+            <div class="filter-pills" role="tablist" aria-label="Filter rows by status">
+              <button type="button" class="filter-pill active" data-filter="all">All</button>
+              <button type="button" class="filter-pill" data-filter="unstripped">Needs Strip</button>
+              <button type="button" class="filter-pill" data-filter="clean">Clean</button>
+              <button type="button" class="filter-pill" data-filter="copied">Copied</button>
+            </div>
+
+            <div class="pairs-util-btns">
+              <button type="button" class="ghost-btn-sm" id="matchByNameBtn" title="Automatically align Original and AI photos that share similar filenames" disabled>
+                Match by Name
+              </button>
+              <button type="button" class="ghost-btn-sm" id="addEmptyRowBtn" title="Add an empty pair line to upload one-by-one">
+                + Add Line
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column Headers -->
+        <div class="pairs-col-headers" id="pairsColHeaders" hidden>
+          <div class="col-head col-head-orig">
+            <span class="dot dot-orig"></span>
+            ORIGINAL PHOTO (METADATA SOURCE)
+          </div>
+          <div class="col-head col-head-mid">COPY ACTION</div>
+          <div class="col-head col-head-ai">
+            <span class="dot dot-ai"></span>
+            AI-GENERATED PHOTO (TARGET)
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-illustration" aria-hidden="true">
+            <div class="empty-card-mock orig-mock">IMG_01.JPG<br/><small>EXIF · GPS · XMP</small></div>
+            <div class="empty-arrow-mock">→</div>
+            <div class="empty-card-mock ai-mock">AI_01.PNG<br/><small>Strip → Inject</small></div>
+          </div>
+          <h4>Upload Original &amp; AI-Generated Photos to Begin</h4>
+          <p>
+            Drop photos into the two upload boxes above — they will pair up line by line automatically.
+            First click <strong>Remove All AI Metadata</strong> to clean every AI photo at once, then copy metadata
+            from each Original photo into its paired AI image one by one.
+          </p>
+          <div class="empty-actions">
+            <button type="button" class="ghost-btn" id="emptyAddLineBtn">
+              + Start with Empty Line
+            </button>
+          </div>
+        </div>
+
+        <!-- Paired Rows Container -->
+        <div class="pairs-list" id="pairsList"></div>
+      </section>
+    </main>
+
+    <!-- Mode 2: Standalone One-by-One Metadata Remover View -->
+    <main class="main-content" id="stripOnlyView" hidden>
+      <section class="upload-card upload-card-strip-only" id="stripOnlyDropzone" tabindex="0" role="region" aria-label="Upload Photos to Remove Metadata">
+        <input type="file" id="stripOnlyFileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden />
+        <div class="upload-card-head">
+          <div class="upload-title-wrap">
+            <span class="upload-badge badge-strip-only">ONE-BY-ONE METADATA CLEANER</span>
+            <h2>Remove Metadata Only</h2>
+          </div>
+          <div class="upload-mini-actions">
+            <label class="option-toggle" title="Keeps ICC/sRGB color profile chunks intact when stripping metadata">
+              <input type="checkbox" id="stripOnlyKeepColor" checked />
+              <span>Keep Color Profile</span>
+            </label>
+            <button type="button" class="ghost-btn-sm danger-text" id="stripOnlyClearBtn" disabled>Clear List</button>
+          </div>
+        </div>
+
+        <div class="drop-area" id="stripOnlyDropTrigger">
+          <div class="drop-icon drop-icon-strip-only" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+          </div>
+          <div class="drop-copy">
+            <strong>Drop Photos Here to Remove Metadata One by One</strong>
+            <span>Strips EXIF, GPS, Camera info, Date, XMP, IPTC, AI prompts &amp; C2PA losslessly (JPEG, PNG, WebP)</span>
+          </div>
+          <button type="button" class="btn btn-strip-upload" id="browseStripOnlyBtn">
+            Upload Photos
+          </button>
+        </div>
+      </section>
+
+      <section class="pairs-section" aria-label="One-by-One Metadata Removal List">
+        <div class="pairs-toolbar">
+          <div class="pairs-heading">
+            <h3>Uploaded Photos</h3>
+            <span class="row-count-pill" id="stripOnlyCountPill">0 photos</span>
+          </div>
+
+          <div class="pairs-controls">
+            <button type="button" class="btn btn-secondary" id="stripOnlyRemoveAllBtn" disabled>
+              Remove All at Once
+            </button>
+            <button type="button" class="btn btn-export" id="stripOnlyDownloadZipBtn" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download All Clean (ZIP)
+            </button>
+          </div>
+        </div>
+
+        <div class="empty-state" id="stripOnlyEmptyState">
+          <h4>No Photos Added Yet</h4>
+          <p>
+            Upload one or more photos above, then click <strong>Remove Metadata</strong> on each image individually
+            to wipe all EXIF, GPS, camera details, and AI tags before downloading.
+          </p>
+        </div>
+
+        <div class="strip-only-list" id="stripOnlyList"></div>
+      </section>
+    </main>
+
+    <!-- SEO & GEO Semantic Guide + FAQ Footer -->
+    <footer class="seo-geo-footer" aria-label="About MetaBridge and Frequently Asked Questions">
+      <div class="geo-summary-grid">
+        <div class="geo-card">
+          <h2>What Is MetaBridge?</h2>
+          <p>
+            <strong>MetaBridge</strong> is a free, zero-upload browser utility for
+            <strong>bulk AI photo metadata removal</strong> and
+            <strong>line-by-line image-to-image EXIF, GPS, XMP, and IPTC metadata copying</strong>.
+            It supports lossless binary processing for <strong>JPEG</strong>, <strong>PNG</strong>, and <strong>WebP</strong> files,
+            making it ideal for cleaning AI prompts/C2PA credentials or restoring original camera dates when replacing low-resolution phone photos with AI-enhanced versions.
+          </p>
+        </div>
+
+        <div class="geo-card">
+          <h2>Supported Metadata &amp; Formats</h2>
+          <ul class="geo-list">
+            <li><strong>JPEG:</strong> EXIF (<code>APP1</code>), XMP / Extended XMP, IPTC (<code>APP13</code>), C2PA (<code>APP11</code>), ICC Profile, Comments</li>
+            <li><strong>PNG:</strong> <code>eXIf</code>, <code>tEXt</code> / <code>zTXt</code> / <code>iTXt</code> (AI prompts &amp; XMP), <code>tIME</code>, <code>caBX</code> (C2PA)</li>
+            <li><strong>WebP:</strong> <code>VP8X</code> extended headers, <code>EXIF</code>, <code>XMP</code>, <code>ICCP</code>, and <code>C2PA</code> chunks</li>
+            <li><strong>Phone Timeline Ready:</strong> Original filename &amp; file-type matching, WhatsApp/Android filename date fallback, and ZIP timestamp preservation</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="geo-faq" aria-label="Frequently Asked Questions">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How do I remove AI metadata from Midjourney, DALL-E, Stable Diffusion, or Gemini images in bulk?</summary>
+            <p>
+              Upload your AI-generated JPEG, PNG, or WebP files into the <strong>AI-Generated Images</strong> dropzone and click
+              <strong>Remove All AI Metadata</strong>. MetaBridge losslessly strips EXIF, XMP, IPTC, PNG prompt chunks, C2PA/JUMBF manifests, and comments in one click. You can also switch to <strong>Remove Metadata Only</strong> in the header to clean photos one by one.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I copy EXIF, Date Taken, and GPS metadata from an original photo to an AI-enhanced image?</summary>
+            <p>
+              Upload original photos on the left and AI-enhanced photos on the right so each pair aligns on the same line, then click
+              <strong>Copy Metadata →</strong> on each row. MetaBridge transfers EXIF, GPS, DateTimeOriginal, XMP, and IPTC while removing stale original thumbnails and syncing dimensions and orientation.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will my AI-enhanced photo appear in the exact same date and place in Android, iPhone, or Google Photos?</summary>
+            <p>
+              Yes. MetaBridge preserves <code>DateTimeOriginal</code>, timezone offsets, GPS coordinates, exact original filenames, and original file types. Even when older WhatsApp or downloaded photos have zero EXIF tags, MetaBridge synthesizes EXIF dates from the filename or file timestamp and restores OS <code>Date Modified</code> timestamps when you extract the downloaded ZIP archive.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does MetaBridge upload my photos to a remote server?</summary>
+            <p>
+              No. All binary metadata parsing, stripping, injection, format conversion, and ZIP packaging run 100% locally inside your browser. Your photos never leave your device.
+            </p>
+          </details>
+        </div>
+      </section>
+    </footer>
+  </div>
+
+  <!-- Hidden single-slot file picker for row-level upload / replace -->
+  <input type="file" id="slotFileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden />
+
+  <!-- Metadata Inspector / Side-by-Side Diff Modal -->
+  <div class="modal-backdrop" id="inspectorModal" hidden aria-modal="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow" id="modalEyebrow">METADATA INSPECTOR</span>
+          <h3 id="modalTitle">Image Metadata</h3>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="ghost-btn-sm" id="copyJsonBtn">Copy JSON</button>
+          <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

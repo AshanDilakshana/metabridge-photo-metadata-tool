@@ -1,0 +1,27 @@
+# MetaBridge
+
+> Free, 100% client-side web tool for bulk AI photo metadata removal and line-by-line image-to-image EXIF, GPS, XMP, and IPTC metadata copying (JPEG, PNG, WebP).
+
+## What MetaBridge Does
+MetaBridge runs completely in the browser with zero server uploads and zero third-party dependencies. It solves two core photography and AI-workflow tasks:
+
+1. **Pair & Copy Metadata (Original Photo -> AI Image)**:
+   - Upload authentic original camera photos in the left column and AI-generated or AI-enhanced images in the right column.
+   - Strip all AI metadata (EXIF, XMP, IPTC, Stable Diffusion / ComfyUI / Midjourney PNG text prompts, C2PA / JUMBF Content Credentials, and JPEG comments) from all uploaded AI photos in one click.
+   - Copy original camera metadata (Make, Model, Lens, DateTimeOriginal, OffsetTimeOriginal, GPS coordinates, XMP, IPTC, MakerNote) line by line from each Original photo into its paired AI image.
+   - Automatically matches the Original photo's file type (JPEG, PNG, WebP) and filename, strips embedded EXIF IFD1 thumbnails to avoid leaking original previews, resets EXIF Orientation to Normal, syncs pixel dimensions, synthesizes EXIF dates from WhatsApp/Android filenames when original EXIF is missing, and preserves original OS `Date Modified` timestamps inside downloaded ZIP archives.
+
+2. **Remove Metadata Only (One-by-One Cleaner)**:
+   - Dedicated header mode for stripping EXIF, GPS, camera identifiers, AI prompts, and C2PA tags from individual photos one by one without pairing or copying.
+
+## Supported Formats & Standards
+- **JPEG**: Lossless segment-level parsing/writing for `APP1` EXIF (Little-Endian `II` & Big-Endian `MM`), `APP1` XMP / Extended XMP, `APP13` IPTC/Photoshop, `APP11` C2PA/JUMBF, `APP2` ICC Profile, and `COM` comments.
+- **PNG**: Lossless chunk-level parsing/writing with IEEE CRC32 for `eXIf`, `tEXt`, `zTXt`, `iTXt` (`XML:com.adobe.xmp`), `tIME`, and `caBX` (C2PA).
+- **WebP**: Lossless RIFF/VP8X container parsing/writing for `EXIF`, `XMP `, `ICCP`, and `C2PA`.
+
+## Privacy
+All binary processing happens locally inside the user's web browser. No photos or metadata are ever transmitted to external servers.
+
+## Key Pages
+- [Web Application](https://metabridge.app/): Interactive dual-mode photo metadata remover and copier.
+- [Sitemap](https://metabridge.app/sitemap.xml): XML sitemap for search engines.

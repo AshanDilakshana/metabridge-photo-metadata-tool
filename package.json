@@ -1,0 +1,10 @@
+{
+  "name": "metabridge-photo-metadata-tool",
+  "version": "1.0.0",
+  "description": "Local-first web tool for bulk AI photo metadata removal and line-by-line image-to-image metadata copying.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/metadata.test.js"
+  }
+}
