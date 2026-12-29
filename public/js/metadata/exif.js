@@ -170,7 +170,7 @@ function parseIfdRaw(bytes, ifdOffset, le) {
   const count = u16(bytes, ifdOffset);
   const entriesStart = ifdOffset + 2;
   const entriesEnd = entriesStart + count * 12;
-  if (entriesEnd + 4 > bytes.length) {
+  if (entriesEnd > bytes.length) {
     return null;
   }
 
@@ -196,12 +196,13 @@ function parseIfdRaw(bytes, ifdOffset, le) {
     });
   }
 
-  const nextIfdFieldPos = entriesEnd;
-  const nextIfdOffset = u32(bytes, nextIfdFieldPos);
+  const hasNextField = entriesEnd + 4 <= bytes.length;
+  const nextIfdFieldPos = hasNextField ? entriesEnd : -1;
+  const nextIfdOffset = hasNextField ? u32(bytes, nextIfdFieldPos) : 0;
 
   return {
     offset: ifdOffset,
-    end: entriesEnd + 4,
+    end: hasNextField ? entriesEnd + 4 : entriesEnd,
     nextIfdFieldPos,
     nextIfdOffset,
     entries,
